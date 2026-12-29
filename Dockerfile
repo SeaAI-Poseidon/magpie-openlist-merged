@@ -14,7 +14,7 @@ COPY entrypoint.sh /entrypoint.sh
 COPY patch-openlist.mjs /app/patch-openlist.mjs
 COPY seed-providers.py /app/seed-providers.py
 RUN chmod +x /entrypoint.sh /usr/local/bin/magpie /usr/local/bin/openlist && mkdir -p /home/container/data /tmp/nginx && chmod 777 /tmp/nginx /home/container /home/container/data
-ENV APP_PORT=8000 HOME=/home/container DATA_DIR=/home/container/data MAGPIE_ADDR=127.0.0.1:13425 DO_NOT_TRACK=1 MAGPIE_NO_ACCOUNTS=1
+ENV APP_PORT=8000 HOME=/home/container DATA_DIR=/home/container/data MAGPIE_ADDR=127.0.0.1:13425 DO_NOT_TRACK=1
 EXPOSE 8000
 RUN echo "app:x:1000:1000::/home/container:/bin/sh" >> /etc/passwd && echo "app:x:1000:" >> /etc/group
 USER 1000:1000
